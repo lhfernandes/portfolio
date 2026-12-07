@@ -11,6 +11,6 @@
   },
   "devDependencies": {
     "axe-core": "^4.10.0",
-    "puppeteer-core": "^24.0.0"
+    "puppeteer-core": "^26.0.0"
   }
 }
