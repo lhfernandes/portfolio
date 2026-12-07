@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lhfernandes.github.io/portfolio/sitemap.xml

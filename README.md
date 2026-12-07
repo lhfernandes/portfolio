@@ -1,5 +1,7 @@
 # Portfólio — Leandro Henrique Fernandes
 
+Publicado em https://lhfernandes.github.io/portfolio/
+
 Site estático em PT-BR (raiz) e inglês (`/en/`), com tema claro/escuro e mapa 3D da stack (Three.js, carregado sob demanda).
 
 ## Rodar localmente
