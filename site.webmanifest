@@ -1,0 +1,2 @@
+{"name":"Leandro Henrique","short_name":"Leandro","start_url":"./","display":"standalone","background_color":"#0D1216","theme_color":"#0D1216",
+"icons":[{"src":"assets/icon/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icon/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"assets/icon/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"assets/icon/icon.svg","sizes":"any","type":"image/svg+xml"}]}

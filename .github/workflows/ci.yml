@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Estrutura: páginas, links locais, dados do mapa 3D, sintaxe dos scripts, sem e-mail/telefone
+      - run: npm test
+      # Navegador: PT/EN × claro/escuro, acessibilidade (axe), erros de console, 3D e celular
+      - run: npm run test:e2e
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
