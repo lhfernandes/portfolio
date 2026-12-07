@@ -66,9 +66,18 @@ test('assets/data.js: camadas e ligações coerentes', () => {
 });
 
 test('scripts JS têm sintaxe válida', () => {
-  for (const f of ['assets/data.js', 'assets/stack3d.js']) new vm.Script(read(f), { filename: f });
+  for (const f of ['assets/data.js', 'assets/stack3d.js', 'assets/analytics.js']) new vm.Script(read(f), { filename: f });
   for (const page of PAGES) {
     const scripts = [...read(page).matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     scripts.forEach((s, i) => new vm.Script(s, { filename: `${page}#script${i}` }));
   }
+});
+
+test('telemetria: as duas páginas carregam assets/analytics.js e só medem no domínio publicado', () => {
+  assert.match(read('index.html'), /<script src="assets\/analytics\.js" defer><\/script>/);
+  assert.match(read('en/index.html'), /<script src="\.\.\/assets\/analytics\.js" defer><\/script>/);
+  const js = read('assets/analytics.js').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(js, /DOMAINS = \['lhfernandes\.github\.io'\]/);
+  assert.match(js, /data-do-not-track/);
+  assert.doesNotMatch(js, /document\.cookie|localStorage\.setItem\(/, 'a telemetria não deve gravar cookies nem dados no navegador');
 });

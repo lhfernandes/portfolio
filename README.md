@@ -4,6 +4,14 @@ Publicado em https://lhfernandes.github.io/portfolio/
 
 Site estático em PT-BR (raiz) e inglês (`/en/`), com tema claro/escuro e mapa 3D da stack (Three.js, carregado sob demanda).
 
+## Telemetria
+
+Visitas e uso medidos com [Umami Cloud](https://cloud.umami.is) (sem cookies, sem dados pessoais). Configuração em `assets/analytics.js`: o `WEBSITE_ID` do painel e o domínio onde mede (testes locais e CI não contam).
+
+Eventos: `linkedin`, `copiar-resumo`, `idioma`, `tema`, `menu`, `secao-vista` (até onde leu), `mapa-etapa`, `mapa-girar`, `mapa-ver-de-novo`, `pipeline-rodar-de-novo`. Todos levam `idioma` (pt/en) e, quando faz sentido, `local` (topo, contato, menu).
+
+Para não contar as próprias visitas: no console do navegador, `localStorage.setItem('umami.disabled', 1)`.
+
 ## Rodar localmente
 
 ```bash
